@@ -19,6 +19,7 @@ enum State {
 struct CurrentState {
     State    state = NOT_READY;
     uint16_t state_ticks = 0;
+    bool apps_brake_latch = true;
 };
 
 void next_state(CurrentState& curSt, State s);
