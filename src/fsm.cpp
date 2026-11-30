@@ -19,6 +19,14 @@ void next_state(CurrentState& curSt, State s) {
 
 void run_fsm(CurrentState& curSt, const Inputs& in, Outputs& out) {
         out = {};
+
+    // Implausibility occurs between the values of the APPS Or BSEs and persists for more than 100 msec,
+    // the power must be immediately stopped completely.  
+    if (in.pedal_fault && curSt.state != FAULT) {
+        next_state(curSt, FAULT);
+    }
+
+    
     switch (curSt.state) {
         case NOT_READY:
             // Allows the RTD sequences if oressed
