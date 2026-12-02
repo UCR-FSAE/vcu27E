@@ -22,8 +22,7 @@ static void configure_module(ADC_Module* module) {
 
 // Block the reading of one pin or return false when reading fails
 static bool read_pin(ADC_Module* module, uint8_t pin, uint16_t& raw) {
-    const int value = module->analogRead(pin);
-
+    const int value = module->startSingleRead(pin);
     if (value == ADC_ERROR_VALUE) {
         return false;
     }
